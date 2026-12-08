@@ -1,0 +1,30 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+		 xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<groupId>com.example.navigation3</groupId>
+	<artifactId>navigation3-portal</artifactId>
+	<version>1.0-SNAPSHOT</version>
+	<packaging>jar</packaging>
+
+	<name>navigation3-portal</name>
+	<description>navigation3-portal project for navigation3</description>
+
+	<parent>
+		<groupId>com.example.navigation3</groupId>
+		<artifactId>navigation3</artifactId>
+		<version>1.0-SNAPSHOT</version>
+	</parent>
+
+<dependencies>
+
+</dependencies>
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-maven-plugin</artifactId>
+			</plugin>
+		</plugins>
+	</build>
+</project>

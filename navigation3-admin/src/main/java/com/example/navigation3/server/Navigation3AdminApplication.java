@@ -1,0 +1,13 @@
+package com.example.navigation3.server;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class Navigation3AdminApplication {
+
+	public static void main(String[] args) {
+		SpringApplication.run(Navigation3AdminApplication.class, args);
+	}
+
+}
