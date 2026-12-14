@@ -17,7 +17,18 @@
     </parent>
 
     <dependencies>
-
+        <dependency>
+            <groupId>com.example.navigation3</groupId>
+            <artifactId>security</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.example.navigation3</groupId>
+            <artifactId>common</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.example.navigation3</groupId>
+            <artifactId>mbg</artifactId>
+        </dependency>
     </dependencies>
     <build>
         <plugins>
