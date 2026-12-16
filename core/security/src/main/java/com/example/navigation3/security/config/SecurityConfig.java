@@ -1,9 +1,6 @@
 package com.example.navigation3.security.config;
 
-import com.example.navigation3.mbg.model.UmsResource;
 import com.example.navigation3.security.DynamicAuthorizationManager;
-import com.example.navigation3.security.DynamicSecurityMetadataSource;
-import com.example.navigation3.security.DynamicSecurityService;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -15,12 +12,7 @@ import org.springframework.security.config.annotation.web.configurers.AbstractHt
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.web.SecurityFilterChain;
 import com.example.navigation3.security.JwtAuthenticationTokenFilter;
-import com.example.navigation3.security.UmsResourceService;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
-
-import java.util.List;
-import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * SpringSecurity相关配置，仅用于配置SecurityFilterChain
@@ -30,32 +22,6 @@ import java.util.concurrent.ConcurrentHashMap;
 @EnableWebSecurity
 @EnableConfigurationProperties(IgnoreUrlsConfig.class)
 public class SecurityConfig {
-
-    @Bean
-    public DynamicSecurityService dynamicSecurityService(UmsResourceService resourceService) {
-        return new DynamicSecurityService() {
-            @Override
-            public Map<String, org.springframework.security.access.ConfigAttribute> loadDataSource() {
-                Map<String, org.springframework.security.access.ConfigAttribute> map = new ConcurrentHashMap<>();
-                List<UmsResource> resourceList = resourceService.listAll();
-                for (UmsResource resource : resourceList) {
-                    map.put(resource.getUrl(),
-                            new org.springframework.security.access.SecurityConfig(resource.getId() + ":" + resource.getName()));
-                }
-                return map;
-            }
-        };
-    }
-
-    @Bean
-    public DynamicSecurityMetadataSource dynamicSecurityMetadataSource(DynamicSecurityService dynamicSecurityService) {
-        return new DynamicSecurityMetadataSource(dynamicSecurityService);
-    }
-
-    @Bean
-    public DynamicAuthorizationManager dynamicAuthorizationManager(DynamicSecurityMetadataSource dynamicSecurityMetadataSource) {
-        return new DynamicAuthorizationManager(dynamicSecurityMetadataSource);
-    }
 
     @Bean
     SecurityFilterChain filterChain(HttpSecurity httpSecurity,
