@@ -1,6 +1,9 @@
-package com.example.navigation3.admin.service.impl;
+package com.example.navigation3.admin.service;
 
+import com.example.navigation3.admin.data.ResourceDataRepository;
+import com.example.navigation3.admin.data.UserDataRepository;
 import com.example.navigation3.security.JwtTokenUtil;
+import com.example.navigation3.security.UmsAdminLoadUserService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -11,13 +14,9 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
-import com.example.navigation3.admin.service.UmsAdminService;
 import com.example.navigation3.mbg.model.UmsResource;
-import com.example.navigation3.mbg.mapper.UmsAdminMapper;
 import com.example.navigation3.mbg.model.UmsAdmin;
-import com.example.navigation3.admin.dao.UmsAdminRoleRelationDao;
 import com.example.navigation3.admin.AdminUserDetails;
-import com.example.navigation3.mbg.model.UmsAdminExample;
 import java.util.List;
 
 /**
@@ -25,16 +24,16 @@ import java.util.List;
  * Created by macro on 2018/4/26.
  */
 @Service
-public class UmsAdminServiceImpl implements UmsAdminService {
+public class UmsAdminServiceImpl implements UmsAdminService, UmsAdminLoadUserService {
     private static final Logger LOGGER = LoggerFactory.getLogger(UmsAdminServiceImpl.class);
     @Autowired
     private JwtTokenUtil jwtTokenUtil;
     @Autowired
     private PasswordEncoder passwordEncoder;
     @Autowired
-    private UmsAdminMapper adminMapper;
+    private ResourceDataRepository resourceDataRepository;
     @Autowired
-    private UmsAdminRoleRelationDao adminRoleRelationDao;
+    private UserDataRepository userDataRepository;
 
     @Override
     public String login(String username, String password) {
@@ -60,34 +59,13 @@ public class UmsAdminServiceImpl implements UmsAdminService {
     }
 
     @Override
-    public List<UmsResource> getResourceList(Long adminId) {
-        //缓存中没有从数据库中获取
-        List<UmsResource> resourceList = adminRoleRelationDao.getResourceList(adminId);
-        return resourceList;
-    }
-
-    @Override
     public UserDetails loadUserByUsername(String username) {
         //获取用户信息
-        UmsAdmin admin = getAdminByUsername(username);
+        UmsAdmin admin = userDataRepository.getAdminByUsername(username);
         if (admin != null) {
-            List<UmsResource> resourceList = getResourceList(admin.getId());
+            List<UmsResource> resourceList = resourceDataRepository.getResourceList(admin.getId());
             return new AdminUserDetails(admin, resourceList);
         }
         throw new UsernameNotFoundException("用户名或密码错误");
-    }
-
-    @Override
-    public UmsAdmin getAdminByUsername(String username) {
-        UmsAdmin admin = null;
-        //缓存中没有从数据库中获取
-        UmsAdminExample example = new UmsAdminExample();
-        example.createCriteria().andUsernameEqualTo(username);
-        List<UmsAdmin> adminList = adminMapper.selectByExample(example);
-        if (adminList != null && adminList.size() > 0) {
-            admin = adminList.get(0);
-            return admin;
-        }
-        return null;
     }
 }

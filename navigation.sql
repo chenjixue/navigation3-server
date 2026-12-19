@@ -11,7 +11,7 @@
  Target Server Version : 50744 (5.7.44)
  File Encoding         : 65001
 
- Date: 14/12/2026 23:32:57
+ Date: 19/12/2026 21:21:34
 */
 
 SET NAMES utf8mb4;
@@ -62,6 +62,32 @@ INSERT INTO `ums_admin_role_relation` VALUES (30, 4, 5);
 INSERT INTO `ums_admin_role_relation` VALUES (31, 8, 1);
 
 -- ----------------------------
+-- Table structure for ums_menu
+-- ----------------------------
+DROP TABLE IF EXISTS `ums_menu`;
+CREATE TABLE `ums_menu`  (
+  `id` bigint(20) NOT NULL AUTO_INCREMENT,
+  `parent_id` bigint(20) NULL DEFAULT NULL COMMENT '父级ID',
+  `create_time` datetime NULL DEFAULT NULL COMMENT '创建时间',
+  `title` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '菜单名称',
+  `level` int(4) NULL DEFAULT NULL COMMENT '菜单级数',
+  `sort` int(4) NULL DEFAULT NULL COMMENT '菜单排序',
+  `name` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '前端名称',
+  `icon` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '前端图标',
+  `hidden` int(1) NULL DEFAULT NULL COMMENT '前端隐藏',
+  PRIMARY KEY (`id`) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 26 CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Dynamic;
+
+-- ----------------------------
+-- Records of ums_menu
+-- ----------------------------
+INSERT INTO `ums_menu` VALUES (21, 0, '2020-02-07 16:29:13', '权限', 0, 0, 'ums', 'ums', 0);
+INSERT INTO `ums_menu` VALUES (22, 21, '2020-02-07 16:29:51', '用户列表', 1, 0, 'admin', 'ums-admin', 0);
+INSERT INTO `ums_menu` VALUES (23, 21, '2020-02-07 16:30:13', '角色列表', 1, 0, 'role', 'ums-role', 0);
+INSERT INTO `ums_menu` VALUES (24, 21, '2020-02-07 16:30:53', '菜单列表', 1, 0, 'menu', 'ums-menu', 0);
+INSERT INTO `ums_menu` VALUES (25, 21, '2020-02-07 16:31:13', '资源列表', 1, 0, 'resource', 'ums-resource', 0);
+
+-- ----------------------------
 -- Table structure for ums_resource
 -- ----------------------------
 DROP TABLE IF EXISTS `ums_resource`;
@@ -101,6 +127,26 @@ CREATE TABLE `ums_role`  (
 INSERT INTO `ums_role` VALUES (1, '', '', 0, '2020-02-03 16:50:37', 1, 0);
 INSERT INTO `ums_role` VALUES (2, '', '', 0, '2018-09-30 15:53:45', 1, 0);
 INSERT INTO `ums_role` VALUES (5, '', '', 0, '2020-02-02 15:11:05', 1, 0);
+
+-- ----------------------------
+-- Table structure for ums_role_menu_relation
+-- ----------------------------
+DROP TABLE IF EXISTS `ums_role_menu_relation`;
+CREATE TABLE `ums_role_menu_relation`  (
+  `id` bigint(20) NOT NULL AUTO_INCREMENT,
+  `role_id` bigint(20) NULL DEFAULT NULL COMMENT '角色ID',
+  `menu_id` bigint(20) NULL DEFAULT NULL COMMENT '菜单ID',
+  PRIMARY KEY (`id`) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 127 CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '后台角色菜单关系表' ROW_FORMAT = DYNAMIC;
+
+-- ----------------------------
+-- Records of ums_role_menu_relation
+-- ----------------------------
+INSERT INTO `ums_role_menu_relation` VALUES (91, 5, 21);
+INSERT INTO `ums_role_menu_relation` VALUES (92, 5, 22);
+INSERT INTO `ums_role_menu_relation` VALUES (93, 5, 23);
+INSERT INTO `ums_role_menu_relation` VALUES (94, 5, 24);
+INSERT INTO `ums_role_menu_relation` VALUES (95, 5, 25);
 
 -- ----------------------------
 -- Table structure for ums_role_resource_relation

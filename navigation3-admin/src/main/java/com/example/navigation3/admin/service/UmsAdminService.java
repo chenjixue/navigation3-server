@@ -12,11 +12,6 @@ import com.example.navigation3.mbg.model.UmsAdmin;
 public interface UmsAdminService {
 
     /**
-     * 根据用户名获取后台管理员
-     */
-    UmsAdmin getAdminByUsername(String username);
-
-    /**
      * 登录功能
      *
      * @param username 用户名
@@ -29,9 +24,4 @@ public interface UmsAdminService {
      * 获取用户信息
      */
     UserDetails loadUserByUsername(String username);
-
-    /**
-     * 获取指定用户的可访问资源
-     */
-    List<UmsResource> getResourceList(Long adminId);
 }

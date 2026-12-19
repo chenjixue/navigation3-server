@@ -1,6 +1,7 @@
 package com.example.navigation3.security.config;
 
 import com.example.navigation3.security.DynamicAuthorizationManager;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -22,11 +23,10 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 @EnableWebSecurity
 @EnableConfigurationProperties(IgnoreUrlsConfig.class)
 public class SecurityConfig {
-
     @Bean
     SecurityFilterChain filterChain(HttpSecurity httpSecurity,
                                     DynamicAuthorizationManager dynamicAuthorizationManager,
-                                    IgnoreUrlsConfig ignoreUrlsConfig) throws Exception {
+                                    IgnoreUrlsConfig ignoreUrlsConfig, JwtAuthenticationTokenFilter jwtAuthenticationTokenFilter) throws Exception {
         httpSecurity.authorizeHttpRequests(registry -> {
                     //不需要保护的资源路径允许访问
                     for (String url : ignoreUrlsConfig.getUrls()) {
@@ -48,7 +48,7 @@ public class SecurityConfig {
                 //自定义权限拒绝处理类
 //        .exceptionHandling(configurer -> configurer.accessDeniedHandler(restfulAccessDeniedHandler).authenticationEntryPoint(restAuthenticationEntryPoint))
                 //自定义权限拦截器JWT过滤器
-                .addFilterBefore(new JwtAuthenticationTokenFilter(), UsernamePasswordAuthenticationFilter.class);
+                .addFilterBefore(jwtAuthenticationTokenFilter, UsernamePasswordAuthenticationFilter.class);
         return httpSecurity.build();
     }
 

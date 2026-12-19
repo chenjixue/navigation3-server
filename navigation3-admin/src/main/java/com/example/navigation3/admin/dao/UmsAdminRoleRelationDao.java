@@ -1,10 +1,10 @@
 package com.example.navigation3.admin.dao;
 
-
-import org.apache.ibatis.annotations.Param;
-import com.example.navigation3.mbg.model.UmsResource;
 import com.example.navigation3.mbg.model.UmsAdminRoleRelation;
+import com.example.navigation3.mbg.model.UmsResource;
 import com.example.navigation3.mbg.model.UmsRole;
+import org.apache.ibatis.annotations.Param;
+
 import java.util.List;
 
 /**

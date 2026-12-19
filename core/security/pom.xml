@@ -22,6 +22,10 @@
             <groupId>com.example.navigation3</groupId>
             <artifactId>mbg</artifactId>
         </dependency>
+<!--        <dependency>-->
+<!--            <groupId>com.example.navigation3</groupId>-->
+<!--            <artifactId>navigation3-admin</artifactId>-->
+<!--        </dependency>-->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-security</artifactId>
