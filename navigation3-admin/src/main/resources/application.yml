@@ -32,11 +32,32 @@ mybatis:
     - classpath:dao/*.xml
     - classpath*:com/**/mapper/*.xml
 
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+    enabled: true
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: true
+    doc-expansion: none
+    operations-sorter: alpha
+    tags-sorter: alpha
+  group-configs:
+    - group: default
+      packages-to-scan: com.example.navigation3.admin.controller
+  default-flat-param-object: false
+
 secure:
   ignored:
     urls:
+      - /error
       - /swagger-ui/
-      - /v3/api-docs/*
+      - /swagger-ui.html
+      - /swagger-ui/**
+      - /v3/api-docs
+      - /v3/api-docs/**
+      - /swagger-resources/**
+      - /webjars/**
       - /*/*.html
       - /*/*.js
       - /*/*.css

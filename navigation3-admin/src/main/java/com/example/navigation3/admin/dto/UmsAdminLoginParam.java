@@ -13,9 +13,19 @@ import lombok.EqualsAndHashCode;
 @EqualsAndHashCode
 public class UmsAdminLoginParam {
     @NotEmpty
-    @Schema(title =  "用户名",requiredMode = Schema.RequiredMode.REQUIRED)
+    @Schema(
+            title = "用户名",
+            requiredMode = Schema.RequiredMode.REQUIRED,
+            defaultValue = "admin",
+            example = "admin"
+    )
     private String username;
     @NotEmpty
-    @Schema(title =  "密码",requiredMode = Schema.RequiredMode.REQUIRED)
+    @Schema(
+            title = "密码",
+            requiredMode = Schema.RequiredMode.REQUIRED,
+            defaultValue = "macro123",
+            example = "macro123"
+    )
     private String password;
 }

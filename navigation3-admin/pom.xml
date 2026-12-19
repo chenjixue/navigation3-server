@@ -29,6 +29,10 @@
             <groupId>com.example.navigation3</groupId>
             <artifactId>mbg</artifactId>
         </dependency>
+        <dependency>
+            <groupId>org.springdoc</groupId>
+            <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+        </dependency>
     </dependencies>
     <build>
         <plugins>
