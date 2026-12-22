@@ -30,7 +30,7 @@ public class DynamicAuthorizationManager implements AuthorizationManager<Request
     @Autowired
     private UmsResourceMapper resourceMapper;
 
-    private static Map<String, ConfigAttribute> configAttributeMap = null;
+    private Map<String, ConfigAttribute> configAttributeMap;
 
 //    private final DynamicSecurityMetadataSource securityDataSource;
 //
@@ -48,8 +48,14 @@ public class DynamicAuthorizationManager implements AuthorizationManager<Request
         configAttributeMap = map;
     }
 
+    public synchronized void clearDataSource() {
+        if (configAttributeMap == null) return;
+        configAttributeMap.clear();
+        configAttributeMap = null;
+    }
+
     //根据当前访问的路径获取对应权限
-    private List<ConfigAttribute> getConfigAttributesWithPath(String path) {
+    private synchronized List<ConfigAttribute> getConfigAttributesWithPath(String path) {
         if (configAttributeMap == null) this.loadDataSource();
         List<ConfigAttribute>  configAttributes = new ArrayList<>();
         PathMatcher pathMatcher = new AntPathMatcher();

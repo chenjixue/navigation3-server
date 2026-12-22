@@ -11,7 +11,7 @@
  Target Server Version : 50744 (5.7.44)
  File Encoding         : 65001
 
- Date: 19/12/2026 21:21:34
+ Date: 22/12/2026 19:53:40
 */
 
 SET NAMES utf8mb4;
@@ -99,12 +99,36 @@ CREATE TABLE `ums_resource`  (
   `description` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `category_id` bigint(20) NULL DEFAULT NULL COMMENT 'ID',
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 2 CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 33 CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of ums_resource
 -- ----------------------------
-INSERT INTO `ums_resource` VALUES (1, '2020-02-04 17:04:55', '', '/brand/**', NULL, 1);
+INSERT INTO `ums_resource` VALUES (1, '2020-02-04 17:04:55', '项目初始化测试用', '/brand/**', NULL, 1);
+INSERT INTO `ums_resource` VALUES (25, '2020-02-07 16:47:34', '后台用户管理', '/admin/**', '', 4);
+INSERT INTO `ums_resource` VALUES (26, '2020-02-07 16:48:24', '后台用户角色管理', '/role/**', '', 4);
+INSERT INTO `ums_resource` VALUES (27, '2020-02-07 16:48:48', '后台菜单管理', '/menu/**', '', 4);
+INSERT INTO `ums_resource` VALUES (28, '2020-02-07 16:49:18', '后台资源分类管理', '/resourceCategory/**', '', 4);
+INSERT INTO `ums_resource` VALUES (29, '2020-02-07 16:49:45', '后台资源管理', '/resource/**', '', 4);
+INSERT INTO `ums_resource` VALUES (31, '2020-09-19 15:51:29', '获取登录用户信息', '/admin/info', '用户登录必配', 4);
+INSERT INTO `ums_resource` VALUES (32, '2020-09-19 15:53:34', '用户登出', '/admin/logout', '用户登出必配', 4);
+
+-- ----------------------------
+-- Table structure for ums_resource_category
+-- ----------------------------
+DROP TABLE IF EXISTS `ums_resource_category`;
+CREATE TABLE `ums_resource_category`  (
+  `id` bigint(20) NOT NULL AUTO_INCREMENT,
+  `create_time` datetime NULL DEFAULT NULL COMMENT '创建时间',
+  `name` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '分类名称',
+  `sort` int(4) NULL DEFAULT NULL COMMENT '排序',
+  PRIMARY KEY (`id`) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 8 CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '资源分类表' ROW_FORMAT = DYNAMIC;
+
+-- ----------------------------
+-- Records of ums_resource_category
+-- ----------------------------
+INSERT INTO `ums_resource_category` VALUES (4, '2020-02-05 10:23:04', '权限模块', 0);
 
 -- ----------------------------
 -- Table structure for ums_role
@@ -124,9 +148,7 @@ CREATE TABLE `ums_role`  (
 -- ----------------------------
 -- Records of ums_role
 -- ----------------------------
-INSERT INTO `ums_role` VALUES (1, '', '', 0, '2020-02-03 16:50:37', 1, 0);
-INSERT INTO `ums_role` VALUES (2, '', '', 0, '2018-09-30 15:53:45', 1, 0);
-INSERT INTO `ums_role` VALUES (5, '', '', 0, '2020-02-02 15:11:05', 1, 0);
+INSERT INTO `ums_role` VALUES (5, '超级管理员', '拥有所有查看和操作功能', 0, '2020-02-02 15:11:05', 1, 0);
 
 -- ----------------------------
 -- Table structure for ums_role_menu_relation
@@ -137,7 +159,7 @@ CREATE TABLE `ums_role_menu_relation`  (
   `role_id` bigint(20) NULL DEFAULT NULL COMMENT '角色ID',
   `menu_id` bigint(20) NULL DEFAULT NULL COMMENT '菜单ID',
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 127 CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '后台角色菜单关系表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 96 CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '后台角色菜单关系表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of ums_role_menu_relation
@@ -157,11 +179,39 @@ CREATE TABLE `ums_role_resource_relation`  (
   `role_id` bigint(20) NULL DEFAULT NULL COMMENT '角色ID',
   `resource_id` bigint(20) NULL DEFAULT NULL COMMENT '资源ID',
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 195 CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 223 CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of ums_role_resource_relation
 -- ----------------------------
 INSERT INTO `ums_role_resource_relation` VALUES (194, 5, 1);
+INSERT INTO `ums_role_resource_relation` VALUES (195, 5, 2);
+INSERT INTO `ums_role_resource_relation` VALUES (196, 5, 3);
+INSERT INTO `ums_role_resource_relation` VALUES (197, 5, 4);
+INSERT INTO `ums_role_resource_relation` VALUES (198, 5, 5);
+INSERT INTO `ums_role_resource_relation` VALUES (199, 5, 6);
+INSERT INTO `ums_role_resource_relation` VALUES (200, 5, 8);
+INSERT INTO `ums_role_resource_relation` VALUES (201, 5, 9);
+INSERT INTO `ums_role_resource_relation` VALUES (202, 5, 10);
+INSERT INTO `ums_role_resource_relation` VALUES (203, 5, 11);
+INSERT INTO `ums_role_resource_relation` VALUES (204, 5, 12);
+INSERT INTO `ums_role_resource_relation` VALUES (205, 5, 13);
+INSERT INTO `ums_role_resource_relation` VALUES (206, 5, 14);
+INSERT INTO `ums_role_resource_relation` VALUES (207, 5, 15);
+INSERT INTO `ums_role_resource_relation` VALUES (208, 5, 16);
+INSERT INTO `ums_role_resource_relation` VALUES (209, 5, 17);
+INSERT INTO `ums_role_resource_relation` VALUES (210, 5, 18);
+INSERT INTO `ums_role_resource_relation` VALUES (211, 5, 19);
+INSERT INTO `ums_role_resource_relation` VALUES (212, 5, 20);
+INSERT INTO `ums_role_resource_relation` VALUES (213, 5, 21);
+INSERT INTO `ums_role_resource_relation` VALUES (214, 5, 22);
+INSERT INTO `ums_role_resource_relation` VALUES (215, 5, 23);
+INSERT INTO `ums_role_resource_relation` VALUES (216, 5, 24);
+INSERT INTO `ums_role_resource_relation` VALUES (217, 5, 25);
+INSERT INTO `ums_role_resource_relation` VALUES (218, 5, 26);
+INSERT INTO `ums_role_resource_relation` VALUES (219, 5, 27);
+INSERT INTO `ums_role_resource_relation` VALUES (220, 5, 28);
+INSERT INTO `ums_role_resource_relation` VALUES (221, 5, 29);
+INSERT INTO `ums_role_resource_relation` VALUES (222, 5, 30);
 
 SET FOREIGN_KEY_CHECKS = 1;
