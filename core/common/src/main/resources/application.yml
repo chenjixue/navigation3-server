@@ -1,6 +1,6 @@
 spring:
   application:
-    name: navigation3-security
+    name: navigation3-core-common
   profiles:
     active: dev #默认为开发环境
 

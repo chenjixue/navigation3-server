@@ -10,9 +10,10 @@
     <packaging>pom</packaging>
 
     <modules>
-        <module>navigation3-admin</module>
-        <module>navigation3-portal</module>
+        <module>admin-server</module>
+        <module>portal-server</module>
         <module>core/security</module>
+        <module>core/admin</module>
         <module>core/mbg</module>
         <module>core/common</module>
     </modules>
@@ -84,12 +85,17 @@
             </dependency>
             <dependency>
                 <groupId>com.example.navigation3</groupId>
-                <artifactId>navigation3-admin</artifactId>
+                <artifactId>admin</artifactId>
                 <version>1.0-SNAPSHOT</version>
             </dependency>
             <dependency>
                 <groupId>com.example.navigation3</groupId>
-                <artifactId>navigation3-portal</artifactId>
+                <artifactId>admin-server</artifactId>
+                <version>1.0-SNAPSHOT</version>
+            </dependency>
+            <dependency>
+                <groupId>com.example.navigation3</groupId>
+                <artifactId>portal-server</artifactId>
                 <version>1.0-SNAPSHOT</version>
             </dependency>
             <!--Hutool Java工具包-->
