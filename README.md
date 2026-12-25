@@ -13,6 +13,17 @@
 - 原项目地址：[macrozheng/mall](https://github.com/macrozheng/mall)
 - 原项目许可证：[Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0)
 
+### 在线体验
+
+目前项目仍处于持续开发阶段，整体完成度尚不完善，部分功能可能尚未实现或存在不足，欢迎体验和提出建议。
+
+- **在线体验地址：** [http://124.221.182.89/](http://124.221.182.89/)
+- **登录账号：** `admin`
+- **登录密码：** `macro123`
+
+> 说明：在线环境仅用于项目演示与功能体验，不代表项目最终完成状态。部分功能可能尚未完善，请以实际运行效果为准。
+
+---
 
 ## 1. 说明
 
@@ -20,7 +31,7 @@
 
 1. 安装 MySQL 5.7
 2. 导入项目数据库 SQL 文件
-3. 启动 `navigation3-admin`
+3. 启动 `admin-server`
 4. 使用 Swagger 文档调试接口
 
 ## 2. 环境要求
@@ -29,7 +40,6 @@
 - Maven 或项目自带 Maven Wrapper
 - MySQL 5.7
 - 推荐使用 IntelliJ IDEA 启动项目
-
 
 ## 3. 安装 MySQL 5.7
 
@@ -43,7 +53,7 @@
 
 当前项目配置的数据库连接信息位于：
 
-- [navigation3-admin/src/main/resources/application.yml](file:///c:/serverProject/navigation3-server/navigation3-admin/src/main/resources/application.yml)
+- `admin-server/src/main/resources/application.yml`
 
 默认配置如下：
 
@@ -65,7 +75,6 @@ spring:
 
 如果你的 MySQL 不是 `3308`，比如使用默认的 `3306`，请把 `application.yml` 中的数据库连接地址改成对应端口。
 
-
 ## 4. 创建数据库
 
 登录 MySQL 后执行：
@@ -74,12 +83,11 @@ spring:
 CREATE DATABASE navigation DEFAULT CHARACTER SET utf8;
 ```
 
-
 ## 5. 导入 SQL 文件
 
 项目根目录已经提供数据库脚本：
 
-- [navigation.sql](file:///c:/serverProject/navigation3-server/navigation.sql)
+- `navigation.sql`
 
 该文件头部信息显示：
 
@@ -103,9 +111,8 @@ mysql -h 127.0.0.1 -P 3308 -u root -p navigation < "c:\serverProject\navigation3
 
 1. 连接 MySQL 5.7
 2. 新建数据库 `navigation`
-3. 打开 SQL 文件 [navigation.sql](file:///c:/serverProject/navigation3-server/navigation.sql)
+3. 打开 SQL 文件 `navigation.sql`
 4. 选择 `navigation` 数据库执行整份脚本
-
 
 ## 6. 初始账号
 
@@ -116,12 +123,11 @@ SQL 文件中已包含后台管理员账号数据，默认可使用以下账号�
 
 这个账号也已经配置为 Swagger 登录调试默认值。
 
-
 ## 7. 启动项目
 
 启动类位置：
 
-- [Navigation3AdminApplication.java](file:///c:/serverProject/navigation3-server/navigation3-admin/src/main/java/com/example/navigation3/admin/Navigation3AdminApplication.java)
+- `admin-server/src/main/java/com/example/navigation3/admin/Navigation3AdminApplication.java`
 
 服务端口配置：
 
@@ -135,7 +141,6 @@ server:
 ```text
 http://localhost:9080
 ```
-
 
 ## 8. Swagger 文档访问
 
@@ -151,8 +156,7 @@ http://localhost:9080
 
 1. 先确认项目是否已经重启到最新代码
 2. 再确认访问地址是否为 `/swagger-ui/` 或 `/swagger-ui/index.html`
-3. 确认 `navigation3-admin` 已正常启动且端口为 `9080`
-
+3. 确认 `admin-server` 已正常启动且端口为 `9080`
 
 ## 9. 使用 Swagger 调试接口
 
@@ -207,7 +211,6 @@ Authorization: Bearer eyJhbGciOiJIUzUxMiJ9...
 
 - `GET /admin/info`
 
-
 ## 10. 常见问题
 
 ### 10.1 数据库连接失败
@@ -235,10 +238,9 @@ Authorization: Bearer eyJhbGciOiJIUzUxMiJ9...
 - `ums_admin` 表是否有 `admin` 用户
 - 密码是否使用 `macro123`
 
-
 ## 11. 相关文件
 
-- 配置文件：[navigation3-admin/src/main/resources/application.yml](file:///c:/serverProject/navigation3-server/navigation3-admin/src/main/resources/application.yml)
-- 数据库脚本：[navigation.sql](file:///c:/serverProject/navigation3-server/navigation.sql)
-- 启动类：[Navigation3AdminApplication.java](file:///c:/serverProject/navigation3-server/navigation3-admin/src/main/java/com/example/navigation3/admin/Navigation3AdminApplication.java)
-- Swagger 配置：[OpenApiConfig.java](file:///c:/serverProject/navigation3-server/navigation3-admin/src/main/java/com/example/navigation3/admin/config/OpenApiConfig.java)
+- 配置文件：`admin-server/src/main/resources/application.yml`
+- 数据库脚本：`navigation.sql`
+- 启动类：`admin-server/src/main/java/com/example/navigation3/admin/Navigation3AdminApplication.java`
+- Swagger 配置：`admin-server/src/main/java/com/example/navigation3/admin/config/OpenApiConfig.java`
